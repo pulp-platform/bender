@@ -122,6 +122,21 @@ The `bender script` command activates the following targets based on the chosen 
 | `vivadosim` | `vivado`, `fpga`, `xilinx`, `simulation` |
 | `precision` | `precision`, `fpga`, `synthesis` |
 
+### Using Targets in Verilog and SystemVerilog
+
+For each target active in a package, Bender adds a preprocessor define named
+`TARGET_` followed by the uppercase target name. This applies both to the
+defaults above and to targets you add with `-t`. For example,
+`bender script verilator -t trace` emits `+define+TARGET_VERILATOR`,
+`+define+TARGET_SYNTHESIS`, and `+define+TARGET_TRACE`. You can use the macro
+in your source without adding it to `defines` in `Bender.yml`:
+
+```systemverilog
+`ifdef TARGET_TRACE
+  initial $display("Tracing enabled");
+`endif
+```
+
 ### Special Targets
 
 - **RTL:** If you use the `--assume-rtl` flag, Bender will automatically assign the `rtl` target to any source group that does not have an explicit target specification.

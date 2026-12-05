@@ -46,6 +46,8 @@ bender script vsim > compile.tcl
 vsim -do compile.tcl
 ```
 
+The generated script also sets Verilog preprocessor macros for active targets. For example, the QuestaSim script above defines `TARGET_VSIM` and `TARGET_SIMULATION`. See the [default targets for each tool](https://pulp-platform.github.io/bender/targets.html#script-format-targets).
+
 ## How It Works
 
 Bender packages are built around three files:
