@@ -87,6 +87,45 @@ mod tests {
     }
 
     #[test]
+    fn pickle_rename_renames_interface_port_types() {
+        let renamed = run_pickle(&[
+            "--target",
+            "intf_port",
+            "--prefix",
+            "p_",
+            "--suffix",
+            "_s",
+            "--expand-macros",
+        ]);
+
+        // The interface type of a port must be renamed with the interface itself.
+        assert!(renamed.contains("p_bus_intf_s.slave bus_s"));
+        assert!(renamed.contains("p_bus_intf_s.master bus_m"));
+        // Slang parses bus_plain as a named data type, which could also be a typedef.
+        assert!(renamed.contains("interface.slave bus_generic"));
+        assert!(!renamed.contains(" bus_intf.slave"));
+    }
+
+    #[test]
+    fn pickle_exclude_rename_keeps_interface_port_types() {
+        let renamed = run_pickle(&[
+            "--target",
+            "intf_port",
+            "--prefix",
+            "p_",
+            "--suffix",
+            "_s",
+            "--expand-macros",
+            "--exclude-rename",
+            "bus_intf",
+        ]);
+
+        assert!(renamed.contains("module p_intf_port_s ("));
+        assert!(renamed.contains("interface bus_intf #("));
+        assert!(renamed.contains(" bus_intf.slave bus_s"));
+    }
+
+    #[test]
     fn pickle_exclude_rename_keeps_selected_names() {
         let renamed = run_pickle(&[
             "--target",
