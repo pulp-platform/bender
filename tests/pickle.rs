@@ -48,6 +48,26 @@ mod tests {
     }
 
     #[test]
+    fn pickle_separates_files_without_trailing_newline() {
+        let out = run_pickle(&["--target", "no_newline"]);
+        assert!(out.contains("module no_newline_b;"));
+        assert!(out.contains("// no_newline_a\n/*"), "{out}");
+    }
+
+    #[test]
+    fn pickle_rename_separates_files_without_trailing_newline() {
+        let out = run_pickle(&[
+            "--target",
+            "no_newline",
+            "--prefix",
+            "p_",
+            "--expand-macros",
+        ]);
+        assert!(out.contains("module p_no_newline_b;"));
+        assert!(out.contains("// no_newline_a\n/*"), "{out}");
+    }
+
+    #[test]
     fn pickle_top_trim_filters_unreachable_modules() {
         let full = run_pickle(&["--target", "top"]);
         assert!(full.contains("module unused_top;"));

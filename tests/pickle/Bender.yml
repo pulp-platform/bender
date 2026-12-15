@@ -45,3 +45,8 @@ sources:
     files:
       - src/misc_rtl.sv
       - src/misc_notes.txt
+
+  - target: no_newline
+    files:
+      - src/no_newline_a.sv
+      - src/no_newline_b.sv

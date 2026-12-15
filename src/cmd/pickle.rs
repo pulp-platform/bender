@@ -288,7 +288,7 @@ pub fn run(sess: &Session, args: PickleArgs) -> Result<()> {
             write!(writer, "{:?}", tree).into_diagnostic()?;
             first_item = false;
         } else {
-            write!(writer, "{}", tree.display(print_opts)).into_diagnostic()?;
+            writeln!(writer, "{}", tree.display(print_opts)).into_diagnostic()?;
         }
     }
 
