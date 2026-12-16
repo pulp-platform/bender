@@ -45,3 +45,7 @@ sources:
     files:
       - src/misc_rtl.sv
       - src/misc_notes.txt
+
+  - target: intf_port
+    files:
+      - src/intf_port.sv

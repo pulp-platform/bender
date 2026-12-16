@@ -165,6 +165,18 @@ class ReferenceRewriter : public TokenRewriter<ReferenceRewriter> {
         visitDefault(node);
     }
 
+    // e.g.: "bus_intf.slave s" -> "p_bus_intf_s.slave s".
+    // A generic interface port ("interface.slave s") has a keyword, not a name, and is kept.
+    void handle(const InterfacePortHeaderSyntax& node) {
+        if (node.nameOrKeyword.kind == TokenKind::Identifier) {
+            auto newName = mapped_name(node.nameOrKeyword.valueText());
+            if (!newName.empty() && rename_token(node, node.nameOrKeyword, newName)) {
+                refRenamed++;
+            }
+        }
+        visitDefault(node);
+    }
+
     // e.g.: "common_pkg::state_t" -> "p_common_pkg_s::state_t".
     void handle(const ScopedNameSyntax& node) {
         auto newName = mapped_scoped_left_name(node);
